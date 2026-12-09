@@ -80,31 +80,42 @@ or npm. If no secret scanner is installed, suggest `brew install gitleaks`.
 
 ### 3. Report
 
-Group findings, most important first. For each: what, the evidence
-(`file:line` or the command output), and the fix.
+List every item to fix in three tiers, MUST, SHOULD and OPTIONAL, in that
+order. Settings for the owner go in the same tiers as repo changes; the Type
+column tells them apart. Number the items once across all three tiers, most
+important first within each, so the user can pick them by number. For each:
+what, the evidence (`file:line` or the command output), and the fix. For a
+setting, the fix is the UI path and the `gh` command.
 
 ```markdown
-## Blockers
-| Finding | Evidence | Fix |
-| --- | --- | --- |
-| Company workspace path in fixtures | tests/fixtures/*.json | Replace with `w/example/sandbox` |
+## MUST
+| # | Finding | Type | Evidence | Fix |
+| --- | --- | --- | --- | --- |
+| 1 | Company workspace path in fixtures | Repo | tests/fixtures/*.json | Replace with `w/example/sandbox` |
+| 2 | Secret scanning off | Setting | audit.sh | Settings → Security → Secret scanning; `gh api -X PATCH repos/OWNER/REPO -f "security_and_analysis[secret_scanning][status]=enabled"` |
 
-## Should fix
-## Settings for the owner
-## Optional
+## SHOULD
+| # | Finding | Type | Evidence | Fix |
+| --- | --- | --- | --- | --- |
+| 3 | ... | | | |
+
+## OPTIONAL
+| # | Finding | Type | Evidence | Fix |
+| --- | --- | --- | --- | --- |
+| 4 | ... | | | |
 ```
 
-- **Blockers:** secrets, internal names, real data, no LICENSE, unwanted
-  history or trailers.
-- **Should fix:** community files, CI `permissions:`, SHA pinning, Dependabot
-  with `.github/release.yml` so its updates stay out of release notes,
-  changelog entry, docs.
-- **Settings for the owner:** ruleset, merge methods, topics, secret scanning,
-  push protection, private vulnerability reporting, the registry. Give the
-  UI path and the `gh` command for each.
-- **Optional:** code of conduct, issue templates, `CODEOWNERS`.
+- **MUST** (do before or right after going public): secrets, internal
+  names, real data, no LICENSE, unwanted history or trailers, secret scanning
+  and push protection.
+- **SHOULD:** community files, `.env` in `.gitignore`, CI `permissions:`,
+  SHA pinning, Dependabot with `.github/release.yml` so its updates stay out
+  of release notes, changelog entry, docs, the ruleset, private vulnerability
+  reporting, the registry name.
+- **OPTIONAL:** code of conduct, issue templates, `CODEOWNERS`, topics, merge
+  methods, delete branch on merge.
 
-End by asking which items to fix.
+Leave out a tier that has no items. End by asking which numbers to fix.
 
 ### 4. Fix what the user picks
 
