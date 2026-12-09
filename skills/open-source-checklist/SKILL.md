@@ -39,7 +39,11 @@ handling, a gitleaks or trufflehog scan of the history, workflow `permissions:`
 and SHA pinning, commit trailers and tags on what the remote holds, GitHub
 settings (visibility, ruleset, merge methods, secret scanning, push protection,
 private vulnerability reporting) and whether the package name is taken on PyPI
-or npm. If no secret scanner is installed, suggest `brew install gitleaks`.
+or npm. Without gitleaks or trufflehog, the audit relies on GitHub secret
+scanning and reports its open alerts. GitHub scans only once secret scanning
+is on, which for a free repo means once it is public. A secret found then is
+already exposed, so for a private repo suggest `brew install gitleaks` to scan
+first.
 
 ### 2. Do the checks a script cannot
 

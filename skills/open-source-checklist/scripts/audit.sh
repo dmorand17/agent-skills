@@ -10,6 +10,7 @@ SCRIPT_NAME=$(basename "$0")
 
 FAILS=0
 WARNS=0
+LOCAL_SCAN=false
 
 log_info()  { echo "[$(date '+%Y-%m-%d %H:%M:%S')] INFO  $*"; }
 log_warn()  { echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN  $*"; }
@@ -130,12 +131,14 @@ function check_env() {
 
 function check_secrets() {
     if command -v gitleaks &>/dev/null; then
+        LOCAL_SCAN=true
         if gitleaks detect --source . --no-banner --redact &>/dev/null; then
             report PASS "gitleaks found no secrets in the history"
         else
             report FAIL "gitleaks found possible secrets; run: gitleaks detect --source . --redact -v"
         fi
     elif command -v trufflehog &>/dev/null; then
+        LOCAL_SCAN=true
         local found
         found=$(trufflehog git "file://$PWD" --no-update --json 2>/dev/null | grep -c '"SourceMetadata"' || true)
         if [[ "$found" -eq 0 ]]; then
@@ -144,7 +147,7 @@ function check_secrets() {
             report FAIL "trufflehog found ${found} possible secrets; run: trufflehog git file://. --no-update"
         fi
     else
-        report WARN "no secret scanner installed (brew install gitleaks); history not scanned"
+        report INFO "no local secret scanner; relying on GitHub secret scanning (see == GitHub)"
     fi
 }
 
@@ -244,6 +247,19 @@ function check_github() {
     report INFO "auto-merge allowed: ${auto}; delete branch on merge: ${delete}"
     if [[ "$scanning" == "enabled" ]]; then
         report PASS "secret scanning enabled"
+        local alerts
+        if alerts=$(gh api --paginate "repos/${slug}/secret-scanning/alerts?state=open&per_page=100" \
+            --jq '.[].number' 2>/dev/null | wc -l | tr -d ' '); then
+            if [[ "$alerts" -eq 0 ]]; then
+                report PASS "no open secret scanning alerts"
+            else
+                report FAIL "${alerts} open secret scanning alerts; review them under Security > Secret scanning"
+            fi
+        else
+            report INFO "could not read secret scanning alerts (needs repo admin or security manager)"
+        fi
+    elif [[ "$LOCAL_SCAN" == "false" ]]; then
+        report WARN "history not scanned: secret scanning is ${scanning} and no local scanner; GitHub scans once the repo is public, or run gitleaks first"
     else
         report WARN "secret scanning: ${scanning} (enable after the repo is public)"
     fi
