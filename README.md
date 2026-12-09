@@ -145,6 +145,17 @@ cd ai-extensions && git pull
 
 Symlinks pick up updates automatically.
 
+## ⚠️ Limitations
+
+- A personal collection: skills change without notice and carry no
+  stability or compatibility guarantees. Pin a commit if you depend on one.
+- Some skills need external tools or access: pandoc (`markdown-convert`),
+  the Excalidraw MCP server (`excalidraw-diagram`), Pillow (`image-enhancer`),
+  `gh` (`release-generator`, `open-source-checklist`) and AWS credentials
+  (`satv2-assessment`).
+- Written for and tested with Claude Code. Other agents may load the skills
+  but are not tested.
+
 ## 🗂️ Structure
 
 ```
@@ -179,3 +190,11 @@ Projects and writing that shaped how skills here are designed:
 
 - **satv2-assessment** — based on [Running AWS SATv2 Security Assessments with Kiro Skills](https://builder.aws.com/content/3BmTHb9hXqSwqjfG34yEbgURhZY/running-aws-satv2-security-assessments-with-kiro-skills)
 - **cc-search** — inspired by [Building a Claude Code search skill](https://www.definite.app/blog/claude-code-search-skill)
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues through [SECURITY.md](SECURITY.md).
+
+## 📄 License
+
+[MIT](LICENSE). Some skills are adapted from other projects; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
