@@ -44,8 +44,9 @@ Sections, in this order:
    ```
    CI must pass; pull requests are squash-merged. Maintainers can queue the
    merge with `gh pr merge --squash --delete-branch --auto`.
-4. **Pull requests:** tests, a changelog entry under `Unreleased`, docs in the
-   same pull request, Conventional Commits.
+4. **Pull requests:** tests, a changelog entry under `Unreleased` for changes
+   users can see (none for Dependabot's updates), docs in the same pull
+   request, Conventional Commits.
 5. **Project rules:** the invariants a change must keep (from `AGENTS.md` or
    `CLAUDE.md`).
 6. **Releasing:** maintainers only; bump the version and changelog in a pull
@@ -162,3 +163,32 @@ jobs:
 
 Dependabot pull requests opened before this workflow reached the default
 branch are not picked up; comment `@dependabot recreate` on them.
+
+## .github/release.yml
+
+Keeps Dependabot's updates out of `gh release create --generate-notes`.
+Dependabot labels every update `dependencies`.
+
+```yaml
+changelog:
+  exclude:
+    labels:
+      - dependencies
+```
+
+## Releases and dependency updates
+
+For a library, what users install comes from the ranges in the manifest
+(`pyproject.toml`, `package.json`), not from the lock file. So:
+
+| Change | Changelog entry and release? |
+| --- | --- |
+| Lock file or GitHub Actions only | No. It ships with the next release, unmentioned. |
+| Dev tools and demo dependencies | No |
+| A runtime range in the manifest changes | Yes: users' installs change |
+| A security fix in a runtime dependency | Only when the range blocks the fixed version, or to force it by raising the minimum |
+
+Put the rule in `CONTRIBUTING.md`: a changelog entry for changes users can see;
+none for Dependabot's updates. Avoid upper bounds on runtime dependencies:
+they make users wait for a release to get fixes. For an application, which
+ships its lock file, every dependency update is a change users get.

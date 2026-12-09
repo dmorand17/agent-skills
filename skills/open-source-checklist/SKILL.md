@@ -69,6 +69,9 @@ or npm. If no secret scanner is installed, suggest `brew install gitleaks`.
   `git push --tags` cannot publish them. GitHub may serve an unreachable
   commit by SHA until it is cleaned up; ask GitHub Support to purge one that
   held a secret.
+- **Releases.** Lock-file and CI updates from Dependabot need no changelog
+  entry and no release; a change to a runtime range in the manifest does. See
+  "Releases and dependency updates" in [templates.md](references/templates.md).
 - **Package name.** If the registry already has the name: version numbers can
   never be reused, even after deletion. Prefer handing the project to the org
   and yanking old releases over deleting it, which frees the name for anyone.
@@ -93,7 +96,8 @@ Group findings, most important first. For each: what, the evidence
 
 - **Blockers:** secrets, internal names, real data, no LICENSE, unwanted
   history or trailers.
-- **Should fix:** community files, CI `permissions:`, SHA pinning, Dependabot,
+- **Should fix:** community files, CI `permissions:`, SHA pinning, Dependabot
+  with `.github/release.yml` so its updates stay out of release notes,
   changelog entry, docs.
 - **Settings for the owner:** ruleset, merge methods, topics, secret scanning,
   push protection, private vulnerability reporting, the registry. Give the

@@ -103,6 +103,14 @@ function check_files() {
     else
         report WARN "no .github/dependabot.yml or renovate.json"
     fi
+    if [[ -n "$(git ls-files -- .github/dependabot.yml)" ]]; then
+        if [[ -n "$(git ls-files -- .github/release.yml .github/release.yaml)" ]] &&
+            grep -q 'dependencies' .github/release.y*ml; then
+            report PASS ".github/release.yml keeps Dependabot updates out of release notes"
+        else
+            report WARN "no .github/release.yml excluding the 'dependencies' label; release notes will list every Dependabot update"
+        fi
+    fi
 }
 
 function check_env() {
