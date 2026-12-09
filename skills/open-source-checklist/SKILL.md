@@ -85,11 +85,14 @@ first.
 ### 3. Report
 
 List every item to fix in three tiers, MUST, SHOULD and OPTIONAL, in that
-order. Settings for the owner go in the same tiers as repo changes; the Type
-column tells them apart. Number the items once across all three tiers, most
-important first within each, so the user can pick them by number. For each:
-what, the evidence (`file:line` or the command output), and the fix. For a
-setting, the fix is the UI path and the `gh` command.
+order. Each tier is a `##` heading followed by one markdown table with the
+columns `#`, `Finding`, `Type`, `Evidence` and `Fix`, as in the example below.
+Never a bullet list, and no findings outside the tables. Settings for the
+owner go in the same tiers as repo changes; the Type column tells them apart.
+Number the items once across all three tiers, most important first within
+each, so the user can pick them by number. For each: what, the evidence
+(`file:line` or the command output), and the fix. For a setting, the fix is
+the UI path and the `gh` command.
 
 ```markdown
 ## MUST
