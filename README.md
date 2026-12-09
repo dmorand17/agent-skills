@@ -27,6 +27,7 @@ ln -s $(pwd)/skills/git-flow ~/.claude/skills/git-flow   # symlink one skill
 | [git-flow](./skills/git-flow/) | Conventional Commits + full ship flow on request (branch, commit, push, open PR) |
 | [cc-search](./skills/cc-search/) | Full-text search across past Claude Code sessions and plan files — find, resume, or recall a conversation by its content, not just its title |
 | [release-generator](./skills/release-generator/) | Cut a GitHub release — suggest the next semver tag, generate categorized release notes, and publish via `gh release create` (or just generate changelogs/notes) |
+| [open-source-checklist](./skills/open-source-checklist/) | Audit a repo before making it public — secrets and internal names in files and history, community files, CI permissions and pinning, rulesets, Dependabot, GitHub security settings and package names — then fix what you pick |
 | [excalidraw-diagram](./skills/excalidraw-diagram/) | Create and edit Excalidraw diagrams via MCP |
 | [markdown-convert](./skills/markdown-convert/) | Convert markdown files to other formats using pandoc |
 | [skill-creator](./skills/skill-creator/) | Create, improve, and evaluate new skills |
