@@ -43,11 +43,40 @@ skipped unless `--include-tools` is passed.
 The script prints two groups (SESSIONS, then PLANS), newest first. For each hit:
 
 - **Sessions:** project name, timestamp, title/slug, matching snippet(s), and a
-  `claude --resume <id>` command.
+  `▶` resume command (with `cd <dir> && ` prefix when the session is in a
+  different directory than the current shell).
 - **Plans:** timestamp, title, matching snippet(s), and the file path.
 
-Relay the most relevant hits to the user. For a session they want to continue,
-give them the exact `claude --resume <id>` command. For a plan, give the path.
+### Session table format
+
+Relay sessions as a markdown table with these columns:
+
+| Date | Project | Session ID | Summary |
+|------|---------|------------|---------|
+
+- **Date:** `YYYY-MM-DD HH:MM` from the script output
+- **Project:** last path segment from the `📁` line (e.g. `plex`)
+- **Session ID:** full UUID from the `▶` line, formatted as inline code (e.g. `` `11853d84-…` ``)
+- **Summary:** a one-line description inferred from the matching snippets
+
+After the table, add a note block showing the resume pattern:
+
+```
+> To resume: `cd <project_path> && claude --resume <session_id>`
+```
+
+Use the actual project path from the `📁` line (not just the label).
+
+### Inline loading
+
+Also offer to load a session inline. Many sessions are in a different project
+directory and the user can't cd there mid-conversation. If the user wants to
+review or continue the work without leaving the current shell, read the session
+JSONL from `~/.claude/projects/<encoded-project>/<session-id>.jsonl` (encode
+the project path by replacing `/` with `-` and prefixing with `-`; e.g.
+`/opt/htpc/config/environment/plex` → `-opt-htpc-config-environment-plex`).
+Extract user+assistant `text` blocks in order and present the conversation as
+context, then invite the user to continue from where it left off.
 
 If the script prints "No matches", tell the user and suggest broadening the term,
 dropping `--project`, or using `--type all`.

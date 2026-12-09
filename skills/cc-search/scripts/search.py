@@ -275,14 +275,19 @@ def format_mtime(mtime: float) -> str:
 
 def print_sessions(hits: list[SessionHit]) -> None:
     """Render session hits grouped under a header."""
+    cwd = os.getcwd()
     print("SESSIONS " + "─" * 50)
     for hit in hits:
         title = hit.title if hit.title != hit.session_id else "(untitled)"
-        print(f'[{project_label(hit.project)}]  {format_ts(hit.timestamp)}  "{title}"')
+        print(f'[{project_label(hit.project)}]  {format_ts(hit.timestamp)}  "{title}"  \N{FILE FOLDER} {hit.project}')
         for snippet in hit.snippets:
             icon = ROLE_ICONS.get(snippet.role, "\N{BLACK SMALL SQUARE}")
             print(f"  {icon} {snippet.text}")
-        print(f"  \N{BLACK RIGHT-POINTING TRIANGLE} claude --resume {hit.session_id}")
+        if hit.project and hit.project != cwd:
+            resume_cmd = f"cd {hit.project} && claude --resume {hit.session_id}"
+        else:
+            resume_cmd = f"claude --resume {hit.session_id}"
+        print(f"  \N{BLACK RIGHT-POINTING TRIANGLE} {resume_cmd}")
         print()
 
 
