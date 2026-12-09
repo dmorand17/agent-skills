@@ -11,7 +11,6 @@ set -euo pipefail
 
 DEPENDENCIES=()  # jq is optional and handled gracefully if missing
 SCRIPT_NAME=$(basename "$0")
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_LOG_FILE="${HOME}/.claude/logs/hook-debug.log"
 
 log_info()  { echo "[$(date '+%Y-%m-%d %H:%M:%S')] INFO  $*"; }
